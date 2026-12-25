@@ -1,3 +1,208 @@
+## 2026-09-09
+
+### POST - `/orgs/{org_id}/upload_revisions` - Added
+- Create an empty upload revision. 
+
+An upload revision represents a collection of uploaded files.
+
+**API interaction pattern:**
+
+1. Create an upload revision using the current endpoint
+
+2. Upload and associate files with an upload revision using the `Populate an upload revision` endpoint 
+
+3. After you have uploaded all the files, seal the upload revision using the `Update an upload revision` endpoint, so that Snyk can process the files.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+
+### PATCH - `/orgs/{org_id}/upload_revisions/{upload_revision_id}` - Added
+- Mark an upload revision as completed.
+
+Update the revision with `sealed: true` so Snyk can process the files. The revision becomes immutable when sealed and any further uploads will fail.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+
+### POST - `/orgs/{org_id}/upload_revisions/{upload_revision_id}/files` - Added
+- Upload files to an upload revision using `multipart/form-data` requests.
+
+Each request can contain one or more files, with each passed as individual parts.  Provide the file path in the `name` parameter of the `Content-Disposition` header.  Snyk ignores the `filename` parameter.
+
+Do not use carriage return, newline, or literal " characters in file paths. Inconsistent encoding across HTTP clients prevents reliable interpretation of these characters.
+
+Use Unix-style directory separators (`/`). Backslashes (`\`) are not supported as directory separators. Snyk treats them as literal characters in filepaths.
+
+You can upload up to 50 MB of files per request. The maximum size of a single file is 50MB. The file path can be up to 256 bytes. An upload revision can contain up to 300,000 files, with a maximum combined size of 10GB. You can upload at most 210 batches of files per upload revision.
+
+If you upload to the same file path multiple times, the new upload replaces the previous one. Snyk uses the final version.
+
+#### Required permissions
+
+- `View Organization (org.read)`
+
+
+### PATCH - `/orgs/{org_id}/settings/sast` - Updated
+- added the new optional request property `data/attributes/dot_snyk_file_excludes_enabled`
+
+- the request property `data/attributes/sast_enabled` became optional
+
+- added the optional property `data/attributes/dot_snyk_file_excludes_enabled` to the response with the `201` status
+
+
+
+### GET - `/orgs/{org_id}/settings/sast` - Updated
+- added the optional property `data/attributes/dot_snyk_file_excludes_enabled` to the response with the `200` status
+
+
+
+### GET - `/orgs/{org_id}/projects` - Updated
+- added the optional property `data/items/attributes/profile_name` to the response with the `200` status
+
+- added `#/components/schemas/PnpmBuildArgs, #/components/schemas/UvBuildArgs` to the `data/items/attributes/build_args` response property `oneOf` list for the response status `200`
+
+
+
+### PATCH - `/orgs/{org_id}/projects/{project_id}` - Updated
+- added the optional property `data/attributes/profile_name` to the response with the `200` status
+
+- added `#/components/schemas/PnpmBuildArgs, #/components/schemas/UvBuildArgs` to the `data/attributes/build_args` response property `oneOf` list for the response status `200`
+
+
+
+### GET - `/orgs/{org_id}/projects/{project_id}` - Updated
+- added the optional property `data/attributes/profile_name` to the response with the `200` status
+
+- added `#/components/schemas/PnpmBuildArgs, #/components/schemas/UvBuildArgs` to the `data/attributes/build_args` response property `oneOf` list for the response status `200`
+
+
+
+### POST - `/orgs/{org_id}/policies` - Updated
+- added the new `asset-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `201`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `snyk-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `201`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `repository-url` enum value to the request property `data/attributes/conditions_group/conditions/items/field`
+
+- added the new `snyk-id` enum value to the request property `data/attributes/conditions_group/conditions/items/field`
+
+
+
+### GET - `/orgs/{org_id}/policies` - Updated
+- added the new `asset-id` enum value to the `data/items/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `snyk-id` enum value to the `data/items/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### PATCH - `/orgs/{org_id}/policies/{policy_id}` - Updated
+- added the new `asset-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `snyk-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### GET - `/orgs/{org_id}/policies/{policy_id}` - Updated
+- added the new `asset-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `snyk-id` enum value to the `data/attributes/conditions_group/conditions/items/field` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### GET - `/orgs/{org_id}/packages/{purl}/issues` - Updated
+- added the new optional `query` request parameter `ignore_case`
+
+- added the optional property `meta/match/matched` to the response with the `200` status
+
+
+
+### POST - `/orgs/{org_id}/packages/issues` - Updated
+- added the new optional `query` request parameter `ignore_case`
+
+
+
+### GET - `/orgs/{org_id}/issues` - Updated
+- added the new optional `query` request parameter `project_status`
+
+- added the new optional `query` request parameter `source_types`
+
+- added the optional property `data/items/attributes/project_status` to the response with the `200` status
+
+- added the optional property `data/items/attributes/source_type` to the response with the `200` status
+
+
+
+### GET - `/orgs/{org_id}/issues/{issue_id}` - Updated
+- added the optional property `data/attributes/project_status` to the response with the `200` status
+
+- added the optional property `data/attributes/source_type` to the response with the `200` status
+
+
+
+### POST - `/groups/{group_id}/secrets/rule_extensions` - Updated
+- added the new `suppression` enum value to the `data/attributes/configuration/type` response property for the response status `201`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- added the new `suppression` enum value to the request property `data/attributes/oneOf[#/components/schemas/CreateSecretsRuleExtensionAttributes]/configuration/type`
+
+
+
+### GET - `/groups/{group_id}/secrets/rule_extensions` - Updated
+- added the new `suppression` enum value to the `data/items/attributes/configuration/type` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### PATCH - `/groups/{group_id}/secrets/rule_extensions/{rule_extension_id}` - Updated
+- added the new `suppression` enum value to the `data/attributes/configuration/type` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### GET - `/groups/{group_id}/secrets/rule_extensions/{rule_extension_id}` - Updated
+- added the new `suppression` enum value to the `data/attributes/configuration/type` response property for the response status `200`
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### POST - `/groups/{group_id}/memberships` - Updated
+- request body became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/group/data` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/group/data/id` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/role/data` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/role/data/id` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/user/data` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+- the request property `data/relationships/user/data/id` became required
+![Badge](https://img.shields.io/badge/Breaking-yellow)
+
+
+### GET - `/groups/{group_id}/issues` - Updated
+- added the new optional `query` request parameter `project_status`
+
+- added the new optional `query` request parameter `source_types`
+
+- added the optional property `data/items/attributes/project_status` to the response with the `200` status
+
+- added the optional property `data/items/attributes/source_type` to the response with the `200` status
+
+
+
+### GET - `/groups/{group_id}/issues/{issue_id}` - Updated
+- added the optional property `data/attributes/project_status` to the response with the `200` status
+
+- added the optional property `data/attributes/source_type` to the response with the `200` status
+
+
 ## 2026-03-25 - Updated 2026-09-30
 
 ### POST - `/orgs/{org_id}/export` - Updated
